@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>理工 期末演習室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f7;color:#152735;font:16px/1.7 system-ui,sans-serif}header{background:#122d42;color:#fff;padding:48px 24px}header div,main{max-width:1000px;margin:auto}header p{margin:0;color:#a5e0dc}h1{margin:4px 0 0;font-size:clamp(2.3rem,7vw,4rem);line-height:1.2}main{padding:24px}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}button{font:inherit;cursor:pointer;border:1px solid #69838d;border-radius:8px;padding:8px 16px;background:white;color:#172c39}button[aria-pressed=true],.grade{background:#096562;color:white;border-color:#096562}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}article{background:white;border:1px solid #c9d8df;border-radius:14px;padding:20px}h2{margin:0;font-size:1.35rem}.subject{color:#096562;font-weight:700;margin:0 0 4px}summary{cursor:pointer;font-weight:700}fieldset{border:0;padding:0;margin:12px 0}legend{font-weight:700}label{display:block;padding:5px 0}output{display:block;margin-top:8px}a{color:#096562}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #bb530e;outline-offset:3px}[hidden]{display:none!important}
+</style><style>
+header{background:linear-gradient(115deg,#10283f,#104b58);padding:56px 24px}header p:last-child{margin-top:16px;color:#e3f4f4}main{padding-top:30px}h2{line-height:1.35}.search{display:block;margin-bottom:16px}.search input{display:block;width:min(100%,460px);padding:10px 12px;border:1px solid #69838d;border-radius:8px;font:inherit;background:white;color:#152735}.resources{margin-top:32px;padding-top:22px;border-top:1px solid #b7cbd3}.resources ul{padding-left:22px}.resources li{margin:8px 0}
+</style>
+<header><div><p>物理学D ・ 化学B有機</p><h1>理工 期末演習室</h1><p>単元の要点を読み、確認問題で理解を確かめる。</p></div></header>
+<main><label class="search">単元を検索<input type="search" id="query" placeholder="例　誘電体、SN2"></label><nav aria-label="科目で絞り込む"><button aria-pressed="true">全科目</button><button aria-pressed="false">物理学D</button><button aria-pressed="false">化学B有機</button></nav><p id="count" aria-live="polite"></p><div id="cards"></div><section class="resources" aria-labelledby="resource-title"><h2 id="resource-title">関連教材</h2><ul><li><a href="https://chemistry-b-3d-reactions.supplewaffle6.chatgpt.site">化学Bの3D反応アニメーション</a></li><li><a href="https://fischer-video-download-q7m4.supplewaffle6.chatgpt.site">Fischer投影式とジグザグ表示の動画</a></li></ul><p>リンク先の閲覧にはアクセス権が必要です。</p></section></main>
+<template id="card"><article><p class="subject"></p><h2></h2><p class="point"></p><details><summary>確認問題を解く</summary><form><fieldset><legend></legend><div class="choices"></div></fieldset><button class="grade">答え合わせ</button><output aria-live="polite"></output></form></details></article></template>
+<script src="catalog.js"></script><script>
+const units = [
+["物理学D","変位電流","充電中のコンデンサーでは、極板間の電束密度が変化する。マクスウェル・アンペールの法則には、その変化率 ∂D/∂t が入る。","真空中の平行平板コンデンサーを充電中。縁の効果を無視すると、極板間全体を貫く変位電流は？",["導線の電流と等しい","導線の電流の半分","ゼロ"],0,"電束密度の面積積分は極板の自由電荷 Q に等しく、その時間変化率は dQ/dt = I になる。"],
+["物理学D","誘電体と電気容量","平行平板間を比誘電率 εᵣ の誘電体で完全に満たすと、電気容量は εᵣ 倍になる。電池から切り離した場合は自由電荷 Q が一定。","充電後に電池を外し、平板間を比誘電率 2 の誘電体で満たすと、電圧はどうなる？",["2倍","半分","一定"],1,"Q が保存され、C が2倍になるので V = Q/C は半分になる。"],
+["化学B有機","SN1とSN2","SN1はカルボカチオンを経由する。SN2では求核剤が脱離基の反対側から攻撃し、反応中心の立体配置が反転する。","SN2の速度式で、基質濃度以外に含まれるのは？",["生成物濃度","脱離したイオンの濃度","求核剤濃度"],2,"速度を決める一段階に基質と求核剤がともに関わるので、速度は両方の濃度に比例する。"],
+["化学B有機","E1とE2","E1では脱離基が先に外れてカルボカチオンが生じる。E2では塩基がβ水素を引き抜くのと脱離基が外れるのが同じ段階で起こる。","典型的なE2で有利なβ水素と脱離基の二面角は？",["180°","90°","60°"],0,"180°では反平面（アンチペリプラナー）になり、結合の切断と二重結合の形成に適した配置になる。"],
+["化学B有機","求電子芳香族置換と配向性","ベンゼン環の置換基によって、次の置換が起こりやすい位置が変わる。ハロゲンは環を不活性化する一方、オルト・パラ配向性を示す。","クロロベンゼンのニトロ化で優先する位置は？",["メタ","オルトとパラ","全位置で同じ"],1,"塩素の孤立電子対が共鳴でオルト・パラ攻撃の中間体を安定化する。"]
+];
+const cards = document.querySelector("#cards");
+for (const [index, unit] of units.entries()) {
+  const [subject, title, point, question, choices, answer, explanation] = unit;
+  const card = document.querySelector("#card").content.firstElementChild.cloneNode(true);
+  for (const [selector, value] of Object.entries({".subject":subject,"h2":title,".point":point,"legend":question})) {
+    card.querySelector(selector).textContent = value;
+  }
+    card.dataset.subject = subject;
+  const entries = materialCatalog.filter(item => item.unit === title);
+  if (entries.length) {
+    const heading = document.createElement("h3");
+    heading.textContent = "関連教材";
+    const list = document.createElement("ul");
+    for (const entry of entries) {
+      const li = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = entry.path;
+      link.textContent = entry.title;
+      li.append(link);
+      list.append(li);
+    }
+    card.append(heading, list);
+  }
+  choices.forEach((choice, number) => {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "unit-" + index;
+    input.value = number;
+    input.required = true;
+    label.append(input, " " + choice);
+    card.querySelector(".choices").append(label);
+  });
+  const form = card.querySelector("form");
+  const feedback = form.querySelector("output");
+  form.addEventListener("change", () => { feedback.textContent = ""; });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const selected = Number(new FormData(form).get("unit-" + index));
+    feedback.textContent = (selected === answer ? "正解。 " : "正解は「" + choices[answer] + "」。 ") + explanation;
+  });
+  cards.append(card);
+}
+const filters = document.querySelectorAll("nav button");
+const query = document.querySelector("#query");
+function updateCards() {
+  const subject = document.querySelector('nav button[aria-pressed="true"]').textContent;
+  const terms = query.value.normalize("NFKC").toLowerCase().trim().split(/\s+/u);
+  let count = 0;
+  for (const card of cards.children) {
+    const summary = card.querySelector("h2").textContent + " " + card.querySelector(".point").textContent;
+    const haystack = summary.normalize("NFKC").toLowerCase();
+    card.hidden = (subject !== "全科目" && card.dataset.subject !== subject) || !terms.every(term => haystack.includes(term));
+    if (!card.hidden) count++;
+  }
+  document.querySelector("#count").textContent = count ? count + "単元" : "該当する単元がありません。";
+}
+for (const button of filters) {
+  button.addEventListener("click", () => {
+    for (const filter of filters) filter.setAttribute("aria-pressed", String(filter === button));
+    updateCards();
+  });
+}
+query.addEventListener("input", updateCards);
+updateCards();
+</script></html>
+
