@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>線形代数 6章・7章 教科書なしで学ぶ教材</title>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+:root{--bg:#faf9f6;--card:#fff;--text:#1f1e1c;--muted:#6b6a66;--line:#e4e2dc;--accent:#2f5fa7;--abg:#eaf1fb;--sol:#f4f3ef;--warm:#fbf3e4;--warmt:#7a4f0b;--green:#e9f5ee;--greent:#1d5a36}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1b1a;--card:#242423;--text:#ecebe7;--muted:#a3a29d;--line:#3a3936;--accent:#8db6ee;--abg:#1f2c40;--sol:#2c2c2a;--warm:#3a2e1a;--warmt:#f0c98a;--green:#1c3326;--greent:#a8e0bd}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;font-size:16px;line-height:1.9}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:820px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar b{font-size:15px;margin-right:auto}
+.bar a,.bar button{font:inherit;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;cursor:pointer}
+.bar a:hover,.bar button:hover{border-color:var(--accent);color:var(--accent)}
+main{max-width:820px;margin:0 auto;padding:20px 16px 100px}
+h1{font-size:24px;margin:8px 0 4px;line-height:1.4}
+h2{font-size:21px;margin:44px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--accent);scroll-margin-top:70px}
+h3{font-size:18px;margin:30px 0 6px;scroll-margin-top:70px}
+.lead{color:var(--muted);font-size:14.5px}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;font-size:15px}
+.toc ol{margin:4px 0;padding-left:1.3em}.toc ul{margin:0;padding-left:1.2em;font-size:14px}
+.toc a{color:var(--accent);text-decoration:none}
+.box{border-radius:10px;padding:10px 14px;margin:12px 0;scroll-margin-top:70px}
+.def{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent)}
+.thm{background:var(--card);border:1px solid var(--line);border-left:4px solid #b8742a}
+.idea{background:var(--abg)}
+.warn{background:var(--warm);color:var(--warmt)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;margin-right:6px;background:var(--abg);color:var(--accent)}
+.thm .tag{background:var(--warm);color:var(--warmt)}
+.ttl{font-weight:600}
+details{margin:8px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+summary{cursor:pointer;padding:6px 12px;font-size:14.5px;font-weight:600;color:var(--accent)}
+details>div{padding:4px 14px 10px;background:var(--sol);border-radius:0 0 8px 8px}
+details.try summary{color:var(--greent)}
+.rel{font-size:13.5px;color:var(--muted);margin-top:4px}
+.rel a{color:var(--accent)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+.q .n{font-weight:600}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--sol)}
+.fig{display:flex;justify-content:center;margin:8px 0}
+.fig svg{max-width:100%;height:auto}
+.fig text{fill:var(--text);font-size:13px;font-family:inherit}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<b>6章・7章 教材</b>
+<a href="#toc">目次</a>
+<button type="button" id="hideAll">証明をすべて閉じる</button>
+<button type="button" id="showAll">すべて開く</button>
+</div></header>
+<main>
+
+<h1>線形代数 6章・7章<br>教科書を読まずに学ぶ教材</h1>
+<p class="lead">6章「線形写像と線形部分空間」（p.141〜181）と7章「行列式」（p.183〜206）の内容を、定義 → 直感 → 定理 → 証明の流れ → 例 → 確認問題 の順にまとめています。定理番号は教科書と同じです。</p>
+
+<div class="box idea"><b>使い方</b>
+<ul style="margin:4px 0">
+<li><b>青い枠</b>は定義、<b>橙の枠</b>は定理・命題です。</li>
+<li>「<b>証明の流れ</b>」を開く前に、緑の「<b>自分で考える</b>」で方針だけ考えてみてください。</li>
+<li>各定理の下の「関連」から、つながっている定理へ飛べます。</li>
+<li>節の終わりの確認問題は、答えを開く前に紙に書いてから確かめます。</li>
+</ul></div>
+
+<nav class="toc" id="toc"><b>目次</b>
+<ol>
+<li><a href="#s61">6.1 線形部分空間の基底と次元</a>
+<ul><li><a href="#s611">線形部分空間の定義</a>・<a href="#s612">基底と次元</a>・<a href="#s613">基底の求め方</a>・<a href="#q61">確認問題</a></li></ul></li>
+<li><a href="#s62">6.2 線形写像と行列</a>
+<ul><li><a href="#s621">写像の準備</a>・<a href="#s622">線形写像</a>・<a href="#s623">像・核・次元公式</a>・<a href="#s624">階数</a>・<a href="#s625">全射・単射</a>・<a href="#s626">逆写像</a>・<a href="#q62">確認問題</a></li></ul></li>
+<li><a href="#s63">6.3 実ベクトル空間での内積</a>
+<ul><li><a href="#s631">内積とノルム</a>・<a href="#s632">正規直交系</a>・<a href="#s633">シュミットの直交化</a>・<a href="#s634">直交行列</a>・<a href="#q63">確認問題</a></li></ul></li>
+<li><a href="#s71">7.1 行列式の定義と性質</a>
+<ul><li><a href="#s711">置換と行列式の定義</a>・<a href="#s712">行列式の性質</a>・<a href="#q71">確認問題</a></li></ul></li>
+<li><a href="#s72">7.2 行列式の計算方法</a>
+<ul><li><a href="#s721">基本変形</a>・<a href="#s722">余因子展開</a>・<a href="#s724">余因子行列と逆行列</a>・<a href="#q72">確認問題</a></li></ul></li>
+<li><a href="#map">6章と7章のつながり（まとめ）</a></li>
+</ol></nav>
+
+<!-- ======================= 6.1 ======================= -->
+<h2 id="s61">6.1　線形部分空間の基底と次元</h2>
+
+<h3 id="s611">線形部分空間の定義</h3>
+
+<div class="box idea"><b>直感</b>　\(\mathbb R^3\) の中で「原点を通る直線」や「原点を通る平面」のように、<b>足し算をしても、何倍しても外に出ない集合</b>が線形部分空間です。原点を通らない平面や、曲がった集合は失格です。</div>
+
+<div class="box def" id="d611"><span class="tag">定義 6.1.1</span><span class="ttl">線形部分空間</span><br>
+\(\mathbb R^n\) の部分集合 \(W\) が次の3つをみたすとき、\(W\) を \(\mathbb R^n\) の線形部分空間（部分空間）という。
+<ol style="margin:4px 0">
+<li>\(\boldsymbol 0\in W\)</li>
+<li>\(\boldsymbol x_1,\boldsymbol x_2\in W\) ならば \(\boldsymbol x_1+\boldsymbol x_2\in W\)（和について閉じている）</li>
+<li>\(\boldsymbol x\in W,\ \lambda\in\mathbb R\) ならば \(\lambda\boldsymbol x\in W\)（スカラー倍について閉じている）</li>
+</ol>
+(2)(3) はまとめて次の1つに置き換えてよい（問6.1.2）：<br>
+(2′)　\(\boldsymbol x_1,\boldsymbol x_2\in W,\ \lambda_1,\lambda_2\in\mathbb R\) ならば \(\lambda_1\boldsymbol x_1+\lambda_2\boldsymbol x_2\in W\)
+</div>
+
+<div class="box warn"><b>証明の書き方のコツ</b>　部分空間であることを示すには <b>(1) と (2′) を両方</b>確かめる。部分空間でないことを示すには、<b>どれか1つが成り立たない具体例（反例）</b>を1つ挙げればよい。</div>
+
+<p><b>部分空間の例</b></p>
+<ul>
+<li>\(\{\boldsymbol 0\}\) と \(\mathbb R^n\) 自身（例6.1.1）。</li>
+<li>\(W=\left\{\begin{pmatrix}x\\y\end{pmatrix}:2x-y=0\right\}\)（例6.1.2）。\(\boldsymbol x_1,\boldsymbol x_2\in W\) なら
+\[
+2(\lambda_1x_1+\lambda_2x_2)-(\lambda_1y_1+\lambda_2y_2)=\lambda_1(2x_1-y_1)+\lambda_2(2x_2-y_2)=0
+\]
+となり、\(\lambda_1\boldsymbol x_1+\lambda_2\boldsymbol x_2\in W\)。</li>
+<li>\(\operatorname{Span}\{\boldsymbol a_1,\dots,\boldsymbol a_r\}\)（\(\boldsymbol a_i\) の1次結合全体）は部分空間（問6.1.1）。このとき \(\boldsymbol a_1,\dots,\boldsymbol a_r\) を \(W\) の<b>生成系</b>という。</li>
+</ul>
+
+<div class="box thm" id="p612"><span class="tag">命題 6.1.2</span><span class="ttl">解空間は部分空間</span><br>
+\(m\times n\) 行列 \(A\) に対し、同次形連立1次方程式の解全体
+\[
+W=\{\boldsymbol x\in\mathbb R^n\mid A\boldsymbol x=\boldsymbol 0\}
+\]
+は \(\mathbb R^n\) の線形部分空間である。これを<b>解空間</b>とよぶ。
+<details class="try"><summary>自分で考える：(1) と (2′) をどう確かめる？</summary><div>\(A\boldsymbol 0=\boldsymbol 0\) と、\(A\) をかける操作が「足し算・定数倍と順番を入れ替えられる」ことを使う。</div></details>
+<details class="pf"><summary>証明の流れ</summary><div>
+(1)　\(A\boldsymbol 0=\boldsymbol 0\) なので \(\boldsymbol 0\in W\)。<br>
+(2′)　\(A\boldsymbol x_1=A\boldsymbol x_2=\boldsymbol 0\) とすると
+\[
+A(\lambda_1\boldsymbol x_1+\lambda_2\boldsymbol x_2)=\lambda_1A\boldsymbol x_1+\lambda_2A\boldsymbol x_2=\boldsymbol 0
+\]
+よって \(\lambda_1\boldsymbol x_1+\lambda_2\boldsymbol x_2\in W\)。\(\blacksquare\)
+</div></details>
+<div class="rel">関連：<a href="#d624">定義6.2.4（核）</a>　解空間は線形写像の核そのもの。</div>
+</div>
+
+<p><b>部分空間でない例</b>（どの条件が壊れているかに注目）</p>
+<table>
+<tr><th>集合</th><th>壊れている条件</th><th>反例</th></tr>
+<tr><td>\(x+y=1\)（例6.1.3）</td><td>(1)</td><td>\(\boldsymbol 0\) が入っていない</td></tr>
+<tr><td>\(x^2-y^2=0\)（例6.1.4）</td><td>(2)</td><td>\((1,1)+(1,-1)=(2,0)\) が入らない</td></tr>
+<tr><td>\(x\ge0,\ y\ge0\)（問6.1.3）</td><td>(3)</td><td>\((-1)\cdot(1,1)\) が入らない</td></tr>
+<tr><td>\(A\boldsymbol x=\boldsymbol b\ (\boldsymbol b\neq\boldsymbol 0)\)（問6.1.4）</td><td>(1)</td><td>\(A\boldsymbol 0=\boldsymbol 0\neq\boldsymbol b\)。だから「解空間」とは呼ばない</td></tr>
+</table>
+
+<h3 id="s612">基底と次元</h3>
+
+<div class="box def" id="d613"><span class="tag">定義 6.1.3</span><span class="ttl">基底</span><br>
+\(W\) を \(\mathbb R^n\) の部分空間とする。\(\boldsymbol a_1,\dots,\boldsymbol a_p\in W\) が
+<ol style="margin:4px 0"><li>\(W=\operatorname{Span}\{\boldsymbol a_1,\dots,\boldsymbol a_p\}\)（\(W\) 全体を作れる）</li>
+<li>\(\boldsymbol a_1,\dots,\boldsymbol a_p\) は1次独立（むだがない）</li></ol>
+をみたすとき、\(\{\boldsymbol a_1,\dots,\boldsymbol a_p\}\) を \(W\) の基底とよぶ。
+</div>
+
+<div class="box idea"><b>直感：基底は「座標軸」</b>　基底を1組決めると、\(W\) のどのベクトルも
+\[
+\boldsymbol x=c_1\boldsymbol a_1+c_2\boldsymbol a_2+\cdots+c_p\boldsymbol a_p
+\]
+と<b>ただ1通り</b>に書ける（1次独立だから）。この \((c_1,\dots,c_p)\) が「その基底での座標」。標準基底 \(\boldsymbol e_1,\dots,\boldsymbol e_n\) を使えば、普段の成分がそのまま座標になる。</div>
+
+<div class="fig"><svg viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="斜めの基底 a1, a2 が作る斜交座標">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f6fbf"/></marker></defs>
+<g stroke="#bbb" stroke-width="0.8">
+<line x1="20" y1="180" x2="140" y2="20"/><line x1="80" y1="180" x2="200" y2="20"/><line x1="140" y1="180" x2="260" y2="20"/>
+<line x1="20" y1="180" x2="280" y2="150"/><line x1="40" y1="120" x2="290" y2="90"/><line x1="60" y1="60" x2="295" y2="32"/></g>
+<line x1="80" y1="180" x2="140" y2="173" stroke="#2f6fbf" stroke-width="3" marker-end="url(#ar)"/>
+<line x1="80" y1="180" x2="100" y2="120" stroke="#2f6fbf" stroke-width="3" marker-end="url(#ar)"/>
+<text x="140" y="192">a₁</text><text x="80" y="120">a₂</text>
+<text x="150" y="20">どの点も a₁, a₂ の何倍かで表せる</text>
+</svg></div>
+
+<p><b>例6.1.6</b>　\(\boldsymbol a_1=\begin{pmatrix}3\\1\end{pmatrix},\ \boldsymbol a_2=\begin{pmatrix}1\\2\end{pmatrix}\) は \(\mathbb R^2\) の基底。\(\boldsymbol x=c_1\boldsymbol a_1+c_2\boldsymbol a_2\) は \(\boldsymbol x=\begin{pmatrix}3&1\\1&2\end{pmatrix}\begin{pmatrix}c_1\\c_2\end{pmatrix}\) で、この行列は正則なので、どんな \(\boldsymbol x\) に対しても \(c_1,c_2\) がただ1組決まる。基底は1つではない（標準基底も \(\mathbb R^2\) の基底）。</p>
+
+<div class="box thm" id="t614"><span class="tag">定理 6.1.4</span><span class="ttl">基底の存在と個数の一意性（6章で最も重要）</span><br>
+\(W\neq\{\boldsymbol 0\}\) を \(\mathbb R^n\) の部分空間とする。
+<ol style="margin:4px 0"><li>\(W\) には必ず基底が存在する。</li>
+<li>\(\{\boldsymbol a_1,\dots,\boldsymbol a_p\}\) と \(\{\boldsymbol b_1,\dots,\boldsymbol b_q\}\) がともに \(W\) の基底ならば \(p=q\)。</li></ol>
+<div class="rel">関連：<a href="#l616">補題6.1.6</a>・<a href="#l617">補題6.1.7</a>（証明の部品）</div>
+</div>
+
+<div class="box def" id="d615"><span class="tag">定義 6.1.5</span><span class="ttl">次元</span><br>
+定理6.1.4の個数 \(p\) を \(W\) の<b>次元</b>とよび \(\dim W\) と書く。\(\dim\{\boldsymbol 0\}=0\)、\(\dim\mathbb R^n=n\)。
+</div>
+
+<div class="box idea"><b>次元の意味</b>　次元＝基底の本数＝<b>1次独立にとれるベクトルの最大本数</b>（問6.1.7）＝「自由度」。直線は1、平面は2。</div>
+
+<h4>【補足】定理6.1.4の証明（2つの補題）</h4>
+
+<div class="box thm" id="l616"><span class="tag">補題 6.1.6</span><br>
+\(\boldsymbol a_1,\dots,\boldsymbol a_r\) が1次独立のとき、\(\boldsymbol b\in\mathbb R^n\) について次は同値。
+<ol style="margin:4px 0"><li>\(\boldsymbol a_1,\dots,\boldsymbol a_r,\boldsymbol b\) は1次独立</li>
+<li>\(\boldsymbol b\notin\operatorname{Span}\{\boldsymbol a_1,\dots,\boldsymbol a_r\}\)</li></ol>
+<details class="try"><summary>自分で考える</summary><div>「否定どうしが同値」を示す：(1′) 1次従属 ⇔ (2′) \(\boldsymbol b\in\operatorname{Span}\)。従属関係の \(\boldsymbol b\) の係数が \(0\) かどうかがカギ。</div></details>
+<details class="pf"><summary>証明の流れ</summary><div>
+(1′)⇒(2′)：非自明な関係 \(c_1\boldsymbol a_1+\cdots+c_r\boldsymbol a_r+c\boldsymbol b=\boldsymbol 0\) がある。もし \(c=0\) なら \(\boldsymbol a_i\) の独立性から \(c_i\) も全部 \(0\) で非自明に反する。よって \(c\neq0\) で
+\[
+\boldsymbol b=-\frac{c_1}{c}\boldsymbol a_1-\cdots-\frac{c_r}{c}\boldsymbol a_r\in\operatorname{Span}\{\boldsymbol a_1,\dots,\boldsymbol a_r\}
+\]
+(2′)⇒(1′)：\(\boldsymbol b=c_1\boldsymbol a_1+\cdots+c_r\boldsymbol a_r\) なら、\(c_1\boldsymbol a_1+\cdots+c_r\boldsymbol a_r+(-1)\boldsymbol b=\boldsymbol 0\) は係数 \(-1\neq0\) の非自明な関係。\(\blacksquare\)
+</div></details>
+</div>
+
+<div class="box thm" id="l617"><span class="tag">補題 6.1.7</span><br>
+\(\boldsymbol a_1,\dots,\boldsymbol a_s\) がそれぞれ \(\boldsymbol b_1,\dots,\boldsymbol b_r\) の1次結合で、\(s\ge r+1\) ならば、\(\boldsymbol a_1,\dots,\boldsymbol a_s\) は1次従属。<br>
+（\(r\) 本で作れるものから、\(r\) 本より多く独立なものはとれない）
+<details class="pf"><summary>証明の流れ</summary><div>
+\(\boldsymbol a_j=\sum_i c_{ij}\boldsymbol b_i\) とし、係数を並べた \(r\times s\) 行列 \(C=[c_{ij}]\) を作る。\(s>r\)（未知数が式より多い）なので \(C\boldsymbol x=\boldsymbol 0\) は非自明解 \(\boldsymbol x\neq\boldsymbol 0\) をもつ。このとき
+\[
+x_1\boldsymbol a_1+\cdots+x_s\boldsymbol a_s=\sum_i\Bigl(\sum_j c_{ij}x_j\Bigr)\boldsymbol b_i=\boldsymbol 0
+\]
+で、\(\boldsymbol a_j\) の非自明な1次関係が得られる。\(\blacksquare\)
+</div></details>
+</div>
+
+<details class="pf"><summary>定理6.1.4の証明の流れ</summary><div>
+(2)：\(p\neq q\)、たとえば \(p\ge q+1\) とする。各 \(\boldsymbol a_i\in W=\operatorname{Span}\{\boldsymbol b_1,\dots,\boldsymbol b_q\}\) なので、補題6.1.7より \(\boldsymbol a_1,\dots,\boldsymbol a_p\) は1次従属。基底であることに反する。<br>
+(1)：\(W\) から1次独立なベクトルを<b>選べるだけ（最大個数）</b>選び \(\boldsymbol a_1,\dots,\boldsymbol a_r\) とする（補題6.1.7より \(\mathbb R^n\) では最大 \(n\) 本なので、必ずどこかで止まる）。もし \(W\) に \(\operatorname{Span}\) に入らない \(\boldsymbol b\) があれば、補題6.1.6より \(\boldsymbol b\) を加えても独立になり、最大個数に反する。よって \(\operatorname{Span}\{\boldsymbol a_1,\dots,\boldsymbol a_r\}=W\)。\(\blacksquare\)
+</div></details>
+
+<div class="box thm"><span class="tag">問 6.1.6〜6.1.8</span><span class="ttl">よく使う帰結</span>
+<ul style="margin:4px 0">
+<li>\(\mathbb R^n\) には \(n+1\) 本以上の1次独立系は存在しない。</li>
+<li>\(\dim W=r\) なら、\(W\) の中の \(r\) 本の1次独立なベクトルは自動的に基底。</li>
+<li>\(\mathbb R^n\) の \(n\) 本 \(\boldsymbol a_1,\dots,\boldsymbol a_n\) が基底 \(\iff\) \(A=[\boldsymbol a_1,\dots,\boldsymbol a_n]\) が正則。</li>
+</ul></div>
+
+<h3 id="s613">基底の求め方</h3>
+
+<h4>(A) Span の基底：列基本変形</h4>
+<div class="box def" id="d618"><span class="tag">定義 6.1.8</span><span class="ttl">列基本変形</span><br>
+(i) ある列に \(0\) 以外のスカラーをかける　(ii) ある列に別の列のスカラー倍を加える　(iii) 2つの列を入れ替える<br>
+列基本変形で階段状（右上が \(0\)）にした行列を<b>下階段行列</b>という。
+</div>
+
+<div class="box thm" id="p619"><span class="tag">命題 6.1.9</span><br>
+\(A=[\boldsymbol a_1,\dots,\boldsymbol a_p]\) に列基本変形をくり返して下階段行列 \([\boldsymbol b_1,\dots,\boldsymbol b_r,\boldsymbol 0,\dots,\boldsymbol 0]\)（\(\boldsymbol b_i\neq\boldsymbol 0\)）を得たら、\(\boldsymbol b_1,\dots,\boldsymbol b_r\) は \(\operatorname{Span}\{\boldsymbol a_1,\dots,\boldsymbol a_p\}\) の基底である。
+<details class="pf"><summary>証明の流れ（2つの部品）</summary><div>
+<b>命題6.1.10</b>：列基本変形をしても \(\operatorname{Span}\) は変わらない。変形後の列は変形前の列の1次結合なので \(\supset\)、基本変形は逆に戻せるので \(\subset\)。<br>
+<b>命題6.1.11</b>：下階段行列の \(0\) でない列は1次独立。\(c_1\boldsymbol b_1+\cdots+c_r\boldsymbol b_r=\boldsymbol 0\) の、\(\boldsymbol b_1\) の最初の \(0\) でない成分の行を見ると、他の列はその行が \(0\) なので \(c_1=0\)。残りに帰納法。<br>
+2つを合わせると、\(\boldsymbol b_1,\dots,\boldsymbol b_r\) は \(\operatorname{Span}\) を作り（6.1.10）、1次独立（6.1.11）なので基底。\(\blacksquare\)
+</div></details>
+</div>
+
+<div class="box thm" id="t6112"><span class="tag">定理 6.1.12</span><br>
+\(\operatorname{Span}\{\boldsymbol a_1,\dots,\boldsymbol a_p\}\) の次元は、\(A=[\boldsymbol a_1,\dots,\boldsymbol a_p]\) の<b>列階数</b>（下階段行列の \(0\) でない列の数）に等しい。列階数は変形の仕方によらない。
+</div>
+
+<p><b>例</b>　\(U=\operatorname{Span}\left\{\begin{pmatrix}1\\2\\4\end{pmatrix},\begin{pmatrix}1\\-1\\1\end{pmatrix},\begin{pmatrix}-2\\6\\2\end{pmatrix}\right\}\)（例6.1.7）。列基本変形で</p>
+\[
+\begin{pmatrix}1&1&-2\\2&-1&6\\4&1&2\end{pmatrix}\to\begin{pmatrix}1&0&0\\2&-3&10\\4&-3&10\end{pmatrix}\to\begin{pmatrix}1&0&0\\2&1&0\\4&1&0\end{pmatrix}
+\]
+<p>よって \(\begin{pmatrix}1\\2\\4\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\) が基底で \(\dim U=2\)。</p>
+
+<h4>(B) 解空間 \(A\boldsymbol x=\boldsymbol 0\) の基底：行基本変形</h4>
+<p>行基本変形で上階段行列にし、主成分のない変数をパラメータ \(t_1,t_2,\dots\) とおく。解を \(t_1\boldsymbol v_1+t_2\boldsymbol v_2+\cdots\) の形に書くと、\(\boldsymbol v_1,\boldsymbol v_2,\dots\) が解空間の基底になる（パラメータの位置の成分を見ると明らかに1次独立）。</p>
+
+<div class="box thm" id="t6113"><span class="tag">定理 6.1.13</span><br>
+\(A\) を \(m\times n\) 行列、行階数を \(r\) とすると、\(A\boldsymbol x=\boldsymbol 0\) の解空間の次元は \(n-r\)。
+\[
+\dim(\text{解空間})=(\text{変数の数})-(\text{主成分の数})=(\text{任意定数の個数})
+\]
+<div class="rel">関連：<a href="#t626">定理6.2.6（次元公式）</a>　これを線形写像の言葉で言い直したもの。</div>
+</div>
+
+<p><b>例（例6.1.9の型）</b>　\(A=\begin{pmatrix}2&1&-3&0&-1\\0&0&1&-2&5\end{pmatrix}\) は上階段行列で主成分は2つ。\(x_2=t_1,x_4=t_2,x_5=t_3\) とおくと解空間の次元は \(5-2=3\)。</p>
+
+<h3 id="q61">確認問題 6.1</h3>
+
+<div class="q"><span class="n">問1</span>　\(W=\{\boldsymbol x\in\mathbb R^3\mid x_1+x_2+x_3=0\}\) は部分空間か。部分空間なら基底と次元を求めよ。
+<details><summary>答え</summary><div>
+解空間（\(A=(1\ 1\ 1)\)）なので命題6.1.2より部分空間。\(x_2=s,\ x_3=t\) とおくと
+\[
+\boldsymbol x=s\begin{pmatrix}-1\\1\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\1\end{pmatrix}
+\]
+基底は上の2本、\(\dim W=2\)（\(=3-\operatorname{rank}A=3-1\)）。
+</div></details></div>
+
+<div class="q"><span class="n">問2</span>　\(W=\{\boldsymbol x\in\mathbb R^2\mid x_1x_2=0\}\)（座標軸の和）は部分空間か。
+<details><summary>答え</summary><div>
+部分空間でない。\((1,0),(0,1)\in W\) だが \((1,0)+(0,1)=(1,1)\notin W\)（条件 (2) が壊れる）。
+</div></details></div>
+
+<div class="q"><span class="n">問3</span>　\(\operatorname{Span}\left\{\begin{pmatrix}1\\2\\1\end{pmatrix},\begin{pmatrix}2\\4\\2\end{pmatrix},\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix}\right\}\) の基底と次元を求めよ。
+<details><summary>答え</summary><div>
+2本目は1本目の2倍、4本目は \(\tfrac12\{(1,2,1)-(1,0,1)\}\)。1本目と3本目は1次独立なので、基底は例えば \(\begin{pmatrix}1\\0\\1\end{pmatrix},\begin{pmatrix}0\\1\\0\end{pmatrix}\)、次元 \(2\)。
+</div></details></div>
+
+<div class="q"><span class="n">問4</span>　\(A=\begin{pmatrix}1&2&0&1\\2&4&1&3\end{pmatrix}\) について \(A\boldsymbol x=\boldsymbol 0\) の解空間の基底と次元を求めよ。
+<details><summary>答え</summary><div>
+第2行 \(-2\times\) 第1行で \(\begin{pmatrix}1&2&0&1\\0&0&1&1\end{pmatrix}\)。\(x_2=s,\ x_4=t\) とおくと \(x_3=-t,\ x_1=-2s-t\)。
+\[
+\boldsymbol x=s\begin{pmatrix}-2\\1\\0\\0\end{pmatrix}+t\begin{pmatrix}-1\\0\\-1\\1\end{pmatrix}
+\]
+次元 \(2=4-2\)。
+</div></details></div>
+
+<div class="q"><span class="n">問5（証明）</span>　補題6.1.6の (2)⇒(1) を、白紙で証明せよ。
+<details><summary>答え</summary><div>
+\(c_1\boldsymbol a_1+\cdots+c_r\boldsymbol a_r+c\boldsymbol b=\boldsymbol 0\) とする。\(c\neq0\) なら \(\boldsymbol b\) が \(\boldsymbol a_i\) の1次結合で書けて (2) に反するので \(c=0\)。すると \(c_1\boldsymbol a_1+\cdots+c_r\boldsymbol a_r=\boldsymbol 0\) で、\(\boldsymbol a_i\) の独立性から \(c_1=\cdots=c_r=0\)。よって1次独立。
+</div></details></div>
+
+<!-- ======================= 6.2 ======================= -->
+<h2 id="s62">6.2　線形写像と行列</h2>
+
+<h3 id="s621">写像の準備</h3>
+<div class="box def"><span class="tag">用語</span>
+写像 \(f:X\to Y\) で、\(X\) を定義域、\(f(x)\) を \(x\) の像、\(\{f(x)\mid x\in X\}\) を値域（\(\operatorname{Im}f\)）という。\(f:X\to Y,\ g:Y\to Z\) に対し \((g\circ f)(x)=g(f(x))\) を合成写像という（\(g\circ f\) と \(f\circ g\) は一般に違う）。
+</div>
+
+<div class="box def" id="dinj"><span class="tag">定義</span><span class="ttl">全射・単射・全単射</span>
+<ol style="margin:4px 0">
+<li><b>全射</b>：どの \(y\in Y\) にも \(f(x)=y\) となる \(x\) が存在する（値域が \(Y\) 全体）</li>
+<li><b>単射</b>：\(x_1\neq x_2\) ならば \(f(x_1)\neq f(x_2)\)（異なるものは異なる行き先へ）</li>
+<li><b>全単射</b>：全射かつ単射。このとき \(y\mapsto x\) の対応が一意に決まり、これを<b>逆写像</b> \(f^{-1}\) という</li>
+</ol></div>
+
+<table>
+<tr><th>例6.2.3（\(\mathbb R\to\mathbb R\)）</th><th>全射</th><th>単射</th><th>理由</th></tr>
+<tr><td>\(f_1(x)=2x+1\)</td><td>○</td><td>○</td><td>\(x=\frac{y-1}2\) が必ず見つかる／傾きが0でない</td></tr>
+<tr><td>\(f_2(x)=x^2\)</td><td>×</td><td>×</td><td>\(-1\) にならない／\(f(1)=f(-1)\)</td></tr>
+<tr><td>\(f_3(x)=e^x\)</td><td>×</td><td>○</td><td>負の値にならない（\((0,\infty)\) を行き先にすると全単射）</td></tr>
+</table>
+
+<h3 id="s622">線形写像</h3>
+
+<div class="box def" id="d621"><span class="tag">定義 6.2.1</span><span class="ttl">線形写像</span><br>
+\(f:\mathbb R^n\to\mathbb R^m\) が
+<ol style="margin:4px 0"><li>\(f(\boldsymbol x_1+\boldsymbol x_2)=f(\boldsymbol x_1)+f(\boldsymbol x_2)\)</li>
+<li>\(f(\lambda\boldsymbol x)=\lambda f(\boldsymbol x)\)</li></ol>
+をみたすとき線形写像という。くり返すと \(f(\lambda_1\boldsymbol x_1+\cdots+\lambda_k\boldsymbol x_k)=\lambda_1f(\boldsymbol x_1)+\cdots+\lambda_kf(\boldsymbol x_k)\)。
+</div>
+
+<div class="box idea"><b>直感</b>　「1次結合を保つ写像」。格子を格子に、原点を原点に移し、まっすぐな線をまっすぐなまま移す変換（回転・拡大・せん断・射影など）。<br>
+注意：\(f(x)=ax^2+bx+c\) が線形写像になるのは \(a=c=0\) のときだけ（問6.2.2）。特に \(f(\boldsymbol 0)=\boldsymbol 0\) は必ず成り立つ。</div>
+
+<p>行列 \(A\) に対し \(f_A(\boldsymbol x)=A\boldsymbol x\) は線形写像（\(A(\boldsymbol x_1+\boldsymbol x_2)=A\boldsymbol x_1+A\boldsymbol x_2,\ A(\lambda\boldsymbol x)=\lambda A\boldsymbol x\)）。実は逆も成り立つ：</p>
+
+<div class="box thm" id="t622"><span class="tag">定理 6.2.2</span><span class="ttl">表現行列</span><br>
+どんな線形写像 \(f:\mathbb R^n\to\mathbb R^m\) にも、\(f=f_A\) となる \(m\times n\) 行列 \(A\) がただ1つ存在する（<b>表現行列</b>）。具体的には
+\[
+A=\bigl[f(\boldsymbol e_1),\ f(\boldsymbol e_2),\ \dots,\ f(\boldsymbol e_n)\bigr]
+\]
+（標準基底の行き先を並べたもの）。
+<details class="try"><summary>自分で考える</summary><div>\(\boldsymbol x=x_1\boldsymbol e_1+\cdots+x_n\boldsymbol e_n\) と分けて、線形性を使う。</div></details>
+<details class="pf"><summary>証明の流れ</summary><div>
+\[
+\begin{aligned}
+f(\boldsymbol x)&=f(x_1\boldsymbol e_1+\cdots+x_n\boldsymbol e_n)=x_1f(\boldsymbol e_1)+\cdots+x_nf(\boldsymbol e_n)\\[8pt]
+&=x_1\boldsymbol a_1+\cdots+x_n\boldsymbol a_n=[\boldsymbol a_1,\dots,\boldsymbol a_n]\boldsymbol x=A\boldsymbol x\qquad\blacksquare
+\end{aligned}
+\]
+</div></details>
+</div>
+
+<p><b>例6.2.4</b>　\(f\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=\begin{pmatrix}x_1-2x_2\\2x_1-x_2+3x_3\end{pmatrix}\) の表現行列は \(A=\begin{pmatrix}1&-2&0\\2&-1&3\end{pmatrix}\)。各列が \(f(\boldsymbol e_1),f(\boldsymbol e_2),f(\boldsymbol e_3)\) になっている。</p>
+
+<div class="box thm" id="p623"><span class="tag">命題 6.2.3</span><span class="ttl">合成と行列の積</span><br>
+\(f:\mathbb R^n\to\mathbb R^m,\ g:\mathbb R^m\to\mathbb R^l\) が線形なら \(g\circ f\) も線形で、\(f=f_A,\ g=f_B\) なら \(g\circ f=f_{BA}\)。
+\[
+(g\circ f)(\boldsymbol x)=B(A\boldsymbol x)=(BA)\boldsymbol x
+\]
+<div class="rel">「先にやる方が右」に来る。行列の積の結合法則は「写像の合成」が本質。</div>
+</div>
+
+<h3 id="s623">像空間・核空間・次元公式</h3>
+
+<div class="box def" id="d624"><span class="tag">定義 6.2.4</span><span class="ttl">像空間と核空間</span><br>
+線形写像 \(f:\mathbb R^n\to\mathbb R^m\) に対し
+\[
+\operatorname{Im}f=\{f(\boldsymbol x)\mid\boldsymbol x\in\mathbb R^n\}\ (\text{像空間}),\qquad
+\operatorname{Ker}f=\{\boldsymbol x\in\mathbb R^n\mid f(\boldsymbol x)=\boldsymbol 0\}\ (\text{核空間})
+\]
+</div>
+
+<div class="fig"><svg viewBox="0 0 360 170" width="360" height="170" role="img" aria-label="Rn の中の Ker f が 0 に移り、Rm の中に Im f ができる図">
+<ellipse cx="80" cy="85" rx="70" ry="70" fill="none" stroke="#999"/>
+<ellipse cx="80" cy="85" rx="30" ry="22" fill="rgba(47,95,167,0.2)" stroke="#2f6fbf"/>
+<ellipse cx="280" cy="85" rx="70" ry="70" fill="none" stroke="#999"/>
+<ellipse cx="280" cy="85" rx="40" ry="40" fill="rgba(184,116,42,0.2)" stroke="#b8742a"/>
+<circle cx="280" cy="85" r="3" fill="#333"/>
+<line x1="100" y1="80" x2="276" y2="85" stroke="#2f6fbf" stroke-dasharray="4 3"/>
+<line x1="100" y1="92" x2="276" y2="86" stroke="#2f6fbf" stroke-dasharray="4 3"/>
+<text x="55" y="90">Ker f</text><text x="262" y="72">Im f</text><text x="285" y="100">0</text>
+<text x="30" y="160">ℝⁿ</text><text x="320" y="160">ℝᵐ</text><text x="170" y="40">f</text>
+</svg></div>
+
+<p>表現行列を \(A=[\boldsymbol a_1,\dots,\boldsymbol a_n]\) とすると</p>
+\[
+\operatorname{Im}f=\{x_1\boldsymbol a_1+\cdots+x_n\boldsymbol a_n\}=\operatorname{Span}\{\boldsymbol a_1,\dots,\boldsymbol a_n\},\qquad
+\operatorname{Ker}f=\{\boldsymbol x\mid A\boldsymbol x=\boldsymbol 0\}
+\]
+<p><b>像空間は「列ベクトルの Span」、核空間は「解空間」</b>。それぞれ 6.1 の(A)(B) の方法で基底が求まる。</p>
+
+<div class="box thm" id="p625"><span class="tag">命題 6.2.5</span>　\(\operatorname{Im}f\) は \(\mathbb R^m\) の、\(\operatorname{Ker}f\) は \(\mathbb R^n\) の線形部分空間。</div>
+
+<div class="box thm" id="t626"><span class="tag">定理 6.2.6</span><span class="ttl">次元公式</span><br>
+\[
+\boxed{\ \dim\operatorname{Ker}f+\dim\operatorname{Im}f=n\ }
+\]
+<div class="box idea" style="margin:8px 0"><b>直感：影</b>　\(\mathbb R^3\) の物体に真上から光を当てると、上下方向（1次元）はつぶれ（核）、床の2方向が残る（像）。\(3=1+2\)。「もとの次元＝つぶれる次元＋残る次元」。</div>
+<details class="try"><summary>自分で考える：どんな基底を作ればよい？</summary><div>\(\operatorname{Im}f\) の基底 \(\boldsymbol b_1,\dots,\boldsymbol b_k\) の「元」\(\boldsymbol a_i\)（\(f(\boldsymbol a_i)=\boldsymbol b_i\)）と、\(\operatorname{Ker}f\) の基底 \(\boldsymbol c_1,\dots,\boldsymbol c_l\) を合わせると \(\mathbb R^n\) の基底になる、と示せば \(k+l=n\)。</div></details>
+<details class="pf"><summary>証明の流れ（命題6.2.7）</summary><div>
+<b>1次独立</b>：\(\lambda_1\boldsymbol a_1+\cdots+\lambda_k\boldsymbol a_k+\mu_1\boldsymbol c_1+\cdots+\mu_l\boldsymbol c_l=\boldsymbol 0\) に \(f\) を作用させると \(\boldsymbol c_j\) の項は消えて \(\lambda_1\boldsymbol b_1+\cdots+\lambda_k\boldsymbol b_k=\boldsymbol 0\)。\(\boldsymbol b_i\) は独立なので \(\lambda_i=0\)。残りは \(\boldsymbol c_j\) の独立性から \(\mu_j=0\)。<br>
+<b>生成</b>：任意の \(\boldsymbol x\) について \(f(\boldsymbol x)=s_1\boldsymbol b_1+\cdots+s_k\boldsymbol b_k\) と書ける。\(\boldsymbol z=\boldsymbol x-(s_1\boldsymbol a_1+\cdots+s_k\boldsymbol a_k)\) とおくと \(f(\boldsymbol z)=\boldsymbol 0\)、つまり \(\boldsymbol z\in\operatorname{Ker}f\) なので \(\boldsymbol z=t_1\boldsymbol c_1+\cdots+t_l\boldsymbol c_l\)。よって
+\[
+\boldsymbol x=s_1\boldsymbol a_1+\cdots+s_k\boldsymbol a_k+t_1\boldsymbol c_1+\cdots+t_l\boldsymbol c_l
+\]
+以上より \(\mathbb R^n\) の基底で、\(k+l=n\)。\(\blacksquare\)
+</div></details>
+<div class="rel">関連：<a href="#t6113">定理6.1.13</a>・<a href="#p629">命題6.2.9</a></div>
+</div>
+
+<p><b>例6.2.5</b>　\(A=\begin{pmatrix}1&-2&1\\1&1&3\\2&-1&4\end{pmatrix}\)。行基本変形で \(\begin{pmatrix}1&0&\frac73\\0&1&\frac23\\0&0&0\end{pmatrix}\) となり</p>
+\[
+\operatorname{Ker}f=\operatorname{Span}\left\{\begin{pmatrix}-\frac73\\-\frac23\\1\end{pmatrix}\right\},\qquad
+\operatorname{Im}f=\operatorname{Span}\left\{\begin{pmatrix}1\\1\\2\end{pmatrix},\begin{pmatrix}0\\1\\1\end{pmatrix}\right\},\qquad 1+2=3
+\]
+
+<div class="box idea"><b>発展：抽象的な線形空間（例6.2.6〜6.2.8）</b>　和とスカラー倍が定義され計算法則をみたす集合なら、行列や関数も「ベクトル」とみなせる。たとえば微分 \(\frac{d}{dt}\) は関数の空間の線形写像で、微分方程式 \(ax''+bx'+cx=0\ (a\neq0)\) の解全体はその核であり、次元は \(2\)（1次独立な解が2つ）。</div>
+
+<h3 id="s624">行列の階数</h3>
+
+<div class="box def" id="d628"><span class="tag">定義 6.2.8</span>　\(f=f_A\) に対し \(\operatorname{rank}A=\dim\operatorname{Im}f\)（像空間の次元）を \(A\) の階数という。</div>
+
+<div class="box thm" id="p629"><span class="tag">命題 6.2.9</span>
+\[
+\dim\operatorname{Im}f=\operatorname{rank}A,\qquad \dim\operatorname{Ker}f=n-\operatorname{rank}A
+\]
+</div>
+
+<div class="box thm" id="p6210"><span class="tag">命題 6.2.10</span>　任意の行列 \(A\) で、行階数と列階数は等しく、それが \(\operatorname{rank}A\)。特に \(\operatorname{rank}A=\operatorname{rank}{}^tA\)（問6.2.6）。
+<details class="pf"><summary>理由</summary><div>
+\(\operatorname{Im}f=\operatorname{Span}\{\)列\(\}\) の次元は列階数（定理6.1.12）。一方、\(\operatorname{Ker}f\)（解空間）の次元は \(n-\)行階数（定理6.1.13）。次元公式 \(\dim\operatorname{Ker}+\dim\operatorname{Im}=n\) に入れると 行階数＝列階数。
+</div></details></div>
+
+<div class="box idea"><b>rank の意味</b>　rank \(A\)＝1次独立な列（行）の最大本数＝像の次元＝「行列がつぶさずに残す次元」。</div>
+
+<h3 id="s625">線形写像の全射性・単射性</h3>
+
+<div class="box thm" id="p6211"><span class="tag">命題 6.2.11</span><span class="ttl">全射の条件</span>　\(f:\mathbb R^n\to\mathbb R^m\) について次は同値。
+\[
+f\ \text{は全射}\iff\operatorname{Im}f=\mathbb R^m\iff\operatorname{rank}A=m
+\]
+<details class="pf"><summary>証明の流れ</summary><div>
+1つ目の同値は全射の定義そのもの。2つ目：\(\operatorname{Im}f=\mathbb R^m\iff\dim\operatorname{Im}f=m\)。⇐ には補題6.2.13（\(\mathbb R^m\) の部分空間 \(W\) で \(\dim W=m\) なら \(W=\mathbb R^m\)）を使う。
+</div></details></div>
+
+<div class="box thm" id="p6212"><span class="tag">命題 6.2.12</span><span class="ttl">単射の条件</span>
+\[
+f\ \text{は単射}\iff\operatorname{Ker}f=\{\boldsymbol 0\}\iff\operatorname{rank}A=n
+\]
+<details class="try"><summary>自分で考える：Ker={0} ⇒ 単射 はどう示す？</summary><div>\(f(\boldsymbol x_1)=f(\boldsymbol x_2)\) なら \(f(\boldsymbol x_1-\boldsymbol x_2)=\boldsymbol 0\)。</div></details>
+<details class="pf"><summary>証明の流れ</summary><div>
+単射 ⇒ Ker={0}：\(f(\boldsymbol 0)=\boldsymbol 0\) なので、単射なら \(f(\boldsymbol x)=\boldsymbol 0\) となるのは \(\boldsymbol x=\boldsymbol 0\) だけ。<br>
+Ker={0} ⇒ 単射：\(f(\boldsymbol x_1)=f(\boldsymbol x_2)\) なら \(f(\boldsymbol x_1-\boldsymbol x_2)=\boldsymbol 0\) なので \(\boldsymbol x_1-\boldsymbol x_2\in\operatorname{Ker}f=\{\boldsymbol 0\}\)、すなわち \(\boldsymbol x_1=\boldsymbol x_2\)。<br>
+Ker={0} ⇔ rank=n：命題6.2.9 より \(\dim\operatorname{Ker}f=n-\operatorname{rank}A\)。\(\blacksquare\)
+</div></details>
+<div class="rel">問6.2.8：\(\boldsymbol a_1,\dots,\boldsymbol a_n\) が1次独立 \(\iff\operatorname{rank}[\boldsymbol a_1,\dots,\boldsymbol a_n]=n\)（\(\operatorname{Ker}=\{\boldsymbol 0\}\) は「\(x_1\boldsymbol a_1+\cdots+x_n\boldsymbol a_n=\boldsymbol 0\Rightarrow\boldsymbol x=\boldsymbol 0\)」そのもの）。</div>
+</div>
+
+<h3 id="s626">全単射な線形写像とその逆写像</h3>
+
+<div class="box thm" id="p6214"><span class="tag">命題 6.2.14</span>　\(f:\mathbb R^n\to\mathbb R^m\) が全単射 \(\iff m=n=\operatorname{rank}A\)。（全射から rank \(=m\)、単射から rank \(=n\)）</div>
+
+<div class="box thm" id="p6215"><span class="tag">命題 6.2.15</span>　\(f:\mathbb R^n\to\mathbb R^n\)（正方行列 \(A\)）について次は同値。
+<ol style="margin:4px 0"><li>\(f\) は全単射</li><li>\(\operatorname{rank}A=n\)</li><li>\(A\) は正則</li></ol>
+このとき \(f^{-1}\) の表現行列は \(A^{-1}\)。
+<details class="pf"><summary>証明の流れ</summary><div>
+(i)⇔(ii)：命題6.2.14 の \(m=n\) の場合。<br>
+(iii)⇒(i)：\(A\boldsymbol x=\boldsymbol y\iff\boldsymbol x=A^{-1}\boldsymbol y\) なので、どの \(\boldsymbol y\) にも \(\boldsymbol x\) がただ1つ決まる。<br>
+(i)⇒(iii)：\(f^{-1}\) も線形写像であること（問6.2.9）を示し、その表現行列を \(B\) とすると \((f^{-1}\circ f)(\boldsymbol x)=BA\boldsymbol x=\boldsymbol x\) より \(BA=I\)、同様に \(AB=I\)。\(\blacksquare\)
+</div></details>
+<div class="rel">系6.2.16：\(n\) 次正方行列 \(A\) が正則 \(\iff\operatorname{rank}A=n\)。もう1つの条件「\(\det A\neq0\)」は <a href="#t728">定理7.2.8</a> で。</div>
+</div>
+
+<h3 id="q62">確認問題 6.2</h3>
+
+<div class="q"><span class="n">問1</span>　(a) \(f(x,y)=(x+y,\ 2x)\)、(b) \(g(x,y)=(x+1,\ y)\) は線形写像か。線形写像なら表現行列を求めよ。
+<details><summary>答え</summary><div>
+(a) 線形。\(A=\begin{pmatrix}1&1\\2&0\end{pmatrix}\)（列が \(f(\boldsymbol e_1)=(1,2),\ f(\boldsymbol e_2)=(1,0)\)）。<br>
+(b) 線形でない。\(g(\boldsymbol 0)=(1,0)\neq\boldsymbol 0\)。
+</div></details></div>
+
+<div class="q"><span class="n">問2</span>　線形写像 \(f:\mathbb R^2\to\mathbb R^2\) が \(f\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}3\\1\end{pmatrix},\ f\begin{pmatrix}1\\-1\end{pmatrix}=\begin{pmatrix}1\\-1\end{pmatrix}\) をみたす。表現行列を求めよ。
+<details><summary>答え</summary><div>
+\(\boldsymbol e_1=\tfrac12\{(1,1)+(1,-1)\},\ \boldsymbol e_2=\tfrac12\{(1,1)-(1,-1)\}\) と線形性より \(f(\boldsymbol e_1)=(2,0),\ f(\boldsymbol e_2)=(1,1)\)。
+\[
+A=\begin{pmatrix}2&1\\0&1\end{pmatrix}
+\]
+（別解：\(A\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}3&1\\1&-1\end{pmatrix}\) から \(A\) を求める。）
+</div></details></div>
+
+<div class="q"><span class="n">問3</span>　\(A=\begin{pmatrix}1&2&1\\2&4&3\\1&2&2\end{pmatrix}\) について \(\operatorname{Ker}f_A,\ \operatorname{Im}f_A\) の基底と次元を求め、次元公式を確かめよ。
+<details><summary>答え</summary><div>
+行基本変形で \(\begin{pmatrix}1&2&0\\0&0&1\\0&0&0\end{pmatrix}\)。\(\operatorname{Ker}=\operatorname{Span}\{{}^t(-2,1,0)\}\)（次元1）。主成分は第1・3列なので \(\operatorname{Im}=\operatorname{Span}\{{}^t(1,2,1),{}^t(1,3,2)\}\)（次元2）。\(1+2=3\)。
+</div></details></div>
+
+<div class="q"><span class="n">問4</span>　\(A=\begin{pmatrix}1&0&1\\0&1&1\end{pmatrix}\) の \(f_A:\mathbb R^3\to\mathbb R^2\) は全射か、単射か。
+<details><summary>答え</summary><div>
+\(\operatorname{rank}A=2=m\) なので全射。\(\operatorname{rank}A=2\neq3=n\) なので単射でない（\(\operatorname{Ker}=\operatorname{Span}\{{}^t(-1,-1,1)\}\)）。
+</div></details></div>
+
+<div class="q"><span class="n">問5</span>　\(A=\begin{pmatrix}1&x&x\\x&1&x\\x&x&1\end{pmatrix}\) の階数を \(x\) で場合分けして求めよ。
+<details><summary>答え</summary><div>
+\(\det A=(1-x)^2(1+2x)\)（行の和 \(1+2x\) をくくり出す）。<br>
+\(x\neq1,-\tfrac12\)：rank 3。\(x=1\)：全成分1で rank 1。\(x=-\tfrac12\)：行の和が0で rank 2。
+</div></details></div>
+
+<div class="q"><span class="n">問6（証明）</span>　線形写像 \(f\) が単射 \(\iff\operatorname{Ker}f=\{\boldsymbol 0\}\) を白紙で示せ。
+<details><summary>答え</summary><div>命題6.2.12 の「証明の流れ」を参照。\(f(\boldsymbol 0)=\boldsymbol 0\) と \(f(\boldsymbol x_1)-f(\boldsymbol x_2)=f(\boldsymbol x_1-\boldsymbol x_2)\) の2点が要。</div></details></div>
+
+<!-- ======================= 6.3 ======================= -->
+<h2 id="s63">6.3　実ベクトル空間での内積</h2>
+
+<h3 id="s631">内積とノルム</h3>
+<div class="box def" id="d631"><span class="tag">定義 6.3.1</span><span class="ttl">内積</span>
+\[
+(\boldsymbol x,\boldsymbol y)=x_1y_1+x_2y_2+\cdots+x_ny_n={}^t\boldsymbol x\boldsymbol y
+\]
+</div>
+<p>基本性質（問6.3.1）：</p>
+<ul>
+<li>対称：\((\boldsymbol x,\boldsymbol y)=(\boldsymbol y,\boldsymbol x)\)</li>
+<li>双線形：\((c_1\boldsymbol x_1+c_2\boldsymbol x_2,\boldsymbol y)=c_1(\boldsymbol x_1,\boldsymbol y)+c_2(\boldsymbol x_2,\boldsymbol y)\)（\(\boldsymbol y\) 側も同様）</li>
+<li>正定値：\((\boldsymbol x,\boldsymbol x)\ge0\)、等号は \(\boldsymbol x=\boldsymbol 0\) のときに限る</li>
+<li>行列の移動：\((A\boldsymbol x,\boldsymbol y)=(\boldsymbol x,{}^tA\boldsymbol y)\)</li>
+</ul>
+<p>この3性質をもつ関数を一般に「内積」とよぶ。例：\(g(\boldsymbol x,\boldsymbol y)=ax_1y_1+b(x_1y_2+x_2y_1)+cx_2y_2\) は \(a+c>0,\ ac-b^2>0\) のとき内積（問6.3.2）。</p>
+
+<div class="box def"><span class="tag">定義</span><span class="ttl">ノルム（長さ）</span>
+\[
+\|\boldsymbol x\|=\sqrt{(\boldsymbol x,\boldsymbol x)},\qquad \|c\boldsymbol x\|=|c|\,\|\boldsymbol x\|
+\]</div>
+
+<div class="box thm" id="p632"><span class="tag">命題 6.3.2</span>
+\[
+(1)\ |(\boldsymbol x,\boldsymbol y)|\le\|\boldsymbol x\|\,\|\boldsymbol y\|\ \ (\text{シュワルツの不等式}),\qquad
+(2)\ \|\boldsymbol x+\boldsymbol y\|\le\|\boldsymbol x\|+\|\boldsymbol y\|\ \ (\text{三角不等式})
+\]
+<details class="try"><summary>自分で考える：(1) の鍵</summary><div>\(t\) の関数 \(f(t)=\|t\boldsymbol x+\boldsymbol y\|^2\) は常に \(0\) 以上。2次関数として判別式を見る。</div></details>
+<details class="pf"><summary>証明の流れ</summary><div>
+(1) \(\boldsymbol x=\boldsymbol 0\) なら自明なので \(\boldsymbol x\neq\boldsymbol 0\) とする。
+\[
+f(t)=\|t\boldsymbol x+\boldsymbol y\|^2=t^2\|\boldsymbol x\|^2+2t(\boldsymbol x,\boldsymbol y)+\|\boldsymbol y\|^2\ge0
+\]
+がすべての実数 \(t\) で成り立つので、判別式 \(\frac D4=(\boldsymbol x,\boldsymbol y)^2-\|\boldsymbol x\|^2\|\boldsymbol y\|^2\le0\)。<br>
+(2) 両辺とも非負なので2乗の差をとる：
+\[
+(\|\boldsymbol x\|+\|\boldsymbol y\|)^2-\|\boldsymbol x+\boldsymbol y\|^2=2\bigl(\|\boldsymbol x\|\|\boldsymbol y\|-(\boldsymbol x,\boldsymbol y)\bigr)\ge0\quad(\text{(1)より})\qquad\blacksquare
+\]
+</div></details></div>
+
+<h3 id="s632">正規直交系</h3>
+<p>シュワルツの不等式より \(-1\le\frac{(\boldsymbol x,\boldsymbol y)}{\|\boldsymbol x\|\|\boldsymbol y\|}\le1\) なので、\((\boldsymbol x,\boldsymbol y)=\|\boldsymbol x\|\|\boldsymbol y\|\cos\theta\) となる角 \(\theta\in[0,\pi]\) がただ1つ定まる（なす角）。\((\boldsymbol x,\boldsymbol y)=0\) のとき<b>直交する</b>という（\(\boldsymbol 0\) はすべてと直交）。</p>
+
+<div class="box def"><span class="tag">定義</span><span class="ttl">直交系・正規直交系</span>
+\(\boldsymbol v_1,\dots,\boldsymbol v_r\) が \(\boldsymbol 0\) でなく互いに直交するとき<b>直交系</b>。さらにすべて長さ1、すなわち
+\[
+(\boldsymbol u_i,\boldsymbol u_j)=\delta_{ij}=\begin{cases}1&(i=j)\\0&(i\neq j)\end{cases}
+\]
+のとき<b>正規直交系</b>（\(\delta_{ij}\) はクロネッカーのデルタ）。\(\{\boldsymbol e_1,\dots,\boldsymbol e_n\}\) は正規直交系。
+</div>
+
+<div class="box thm" id="p633"><span class="tag">命題 6.3.3</span>　直交系 \(\boldsymbol v_1,\dots,\boldsymbol v_r\) は1次独立。
+<details class="try"><summary>自分で考える</summary><div>\(c_1\boldsymbol v_1+\cdots+c_r\boldsymbol v_r=\boldsymbol 0\) と \(\boldsymbol v_k\) の内積をとる。</div></details>
+<details class="pf"><summary>証明の流れ</summary><div>
+両辺と \(\boldsymbol v_k\) の内積をとると、直交性で \(k\) 番目以外が消えて \(c_k\|\boldsymbol v_k\|^2=0\)。\(\boldsymbol v_k\neq\boldsymbol 0\) より \(c_k=0\)。\(k\) は任意。\(\blacksquare\)
+</div></details>
+<div class="rel">正規直交系 \(\{\boldsymbol u_k\}\) で \(\boldsymbol x=\sum c_k\boldsymbol u_k\) と書けていれば、\(\boldsymbol u_k\) と内積をとるだけで係数が出る：
+\[
+\boldsymbol x=\sum_{k=1}^r(\boldsymbol x,\boldsymbol u_k)\,\boldsymbol u_k
+\]
+（連立方程式を解かなくてよいのが正規直交基底の強み）</div>
+</div>
+
+<h3 id="s633">シュミットの直交化法</h3>
+
+<div class="box idea"><b>直感</b>　新しいベクトルから「すでに作った方向の成分（影）」を引き算して、直交する部分だけを残す。最後に長さで割って長さ1にそろえる（正規化）。</div>
+
+<div class="box thm" id="gs"><span class="tag">手順</span><span class="ttl">（正規）直交化</span>　1次独立な \(\boldsymbol x_1,\dots,\boldsymbol x_r\) から
+\[
+\begin{aligned}
+\boldsymbol v_1&=\boldsymbol x_1\\[8pt]
+\boldsymbol v_2&=\boldsymbol x_2-\frac{(\boldsymbol v_1,\boldsymbol x_2)}{\|\boldsymbol v_1\|^2}\boldsymbol v_1\\[8pt]
+\boldsymbol v_3&=\boldsymbol x_3-\frac{(\boldsymbol v_1,\boldsymbol x_3)}{\|\boldsymbol v_1\|^2}\boldsymbol v_1-\frac{(\boldsymbol v_2,\boldsymbol x_3)}{\|\boldsymbol v_2\|^2}\boldsymbol v_2\\[8pt]
+&\ \,\vdots\\[8pt]
+\boldsymbol u_k&=\frac{\boldsymbol v_k}{\|\boldsymbol v_k\|}
+\end{aligned}
+\]
+<details class="pf"><summary>なぜ直交するか</summary><div>
+\(\boldsymbol v_2=\boldsymbol x_2+c_{12}\boldsymbol v_1\) とおいて \((\boldsymbol v_1,\boldsymbol v_2)=(\boldsymbol v_1,\boldsymbol x_2)+c_{12}\|\boldsymbol v_1\|^2=0\) を解くと \(c_{12}=-\frac{(\boldsymbol v_1,\boldsymbol x_2)}{\|\boldsymbol v_1\|^2}\)。以下同様。\(\boldsymbol x_i\) が1次独立なので \(\boldsymbol v_k\neq\boldsymbol 0\)（問6.3.4）、また \(\operatorname{Span}\{\boldsymbol v_1,\dots,\boldsymbol v_k\}=\operatorname{Span}\{\boldsymbol x_1,\dots,\boldsymbol x_k\}\)（問6.3.5）。
+</div></details>
+<div class="warn box" style="margin:8px 0">途中で \(\boldsymbol v_k=\boldsymbol 0\) が出たら、\(\boldsymbol x_k\) は前のベクトルの1次結合（従属）だったということ。\(\boldsymbol 0\) は捨てて次へ進む。</div>
+</div>
+
+<p><b>例6.3.1</b>　\(\boldsymbol x_1=(1,2,2),\ \boldsymbol x_2=(2,2,0),\ \boldsymbol x_3=(1,0,1)\) を正規直交化すると</p>
+\[
+\boldsymbol u_1=\frac13\begin{pmatrix}1\\2\\2\end{pmatrix},\quad \boldsymbol u_2=\frac13\begin{pmatrix}2\\1\\-2\end{pmatrix},\quad \boldsymbol u_3=\frac13\begin{pmatrix}2\\-2\\1\end{pmatrix}
+\]
+
+<h3 id="s634">直交行列</h3>
+<div class="box def"><span class="tag">定義</span><span class="ttl">直交行列</span>　\(n\) 次実正方行列 \(T\) が \({}^tTT=I\) をみたすとき直交行列という（つまり \(T^{-1}={}^tT\)）。</div>
+<p>\(T=[\boldsymbol u_1,\dots,\boldsymbol u_n]\) とすると \({}^tTT\) の \((i,j)\) 成分は \((\boldsymbol u_i,\boldsymbol u_j)\) なので</p>
+\[
+T\ \text{が直交行列}\iff(\boldsymbol u_i,\boldsymbol u_j)=\delta_{ij}\iff\boldsymbol u_1,\dots,\boldsymbol u_n\ \text{が}\ \mathbb R^n\ \text{の正規直交基底}
+\]
+<p>2次の直交行列は \(\begin{pmatrix}\cos\alpha&-\sin\alpha\\\sin\alpha&\cos\alpha\end{pmatrix}\)（回転）か \(\begin{pmatrix}\cos\alpha&\sin\alpha\\\sin\alpha&-\cos\alpha\end{pmatrix}\)（折り返し）のどちらか（問6.3.7）。直交行列の積も直交行列（問6.3.8）。</p>
+
+<div class="box thm" id="p634"><span class="tag">命題 6.3.4</span>　\(T\) が直交行列なら
+\[
+(1)\ (T\boldsymbol x,T\boldsymbol y)=(\boldsymbol x,\boldsymbol y),\qquad (2)\ \|T\boldsymbol x\|=\|\boldsymbol x\|
+\]
+<details class="pf"><summary>証明の流れ</summary><div>
+\((T\boldsymbol x,T\boldsymbol y)=(\boldsymbol x,{}^tTT\boldsymbol y)=(\boldsymbol x,I\boldsymbol y)=(\boldsymbol x,\boldsymbol y)\)。(2) は \(\boldsymbol y=\boldsymbol x\) とする。\(\blacksquare\)
+</div></details>
+<div class="rel">直交変換は長さも角度も変えない（問6.3.9）。8章で「実対称行列は直交行列で対角化できる」につながる。</div>
+</div>
+
+<h3 id="q63">確認問題 6.3</h3>
+
+<div class="q"><span class="n">問1</span>　\((1,1,0),\ (1,0,1),\ (0,1,1)\) をシュミットの方法で正規直交化せよ。
+<details><summary>答え</summary><div>
+\[
+\boldsymbol u_1=\frac1{\sqrt2}\begin{pmatrix}1\\1\\0\end{pmatrix},\quad
+\boldsymbol u_2=\frac1{\sqrt6}\begin{pmatrix}1\\-1\\2\end{pmatrix},\quad
+\boldsymbol u_3=\frac1{\sqrt3}\begin{pmatrix}-1\\1\\1\end{pmatrix}
+\]
+途中：\(\boldsymbol v_2=(1,0,1)-\frac12(1,1,0)=\frac12(1,-1,2)\)、\(\boldsymbol v_3=(0,1,1)-\frac12(1,1,0)-\frac13(1,-1,2)=\frac23(-1,1,1)\)。検算は互いの内積が \(0\)。
+</div></details></div>
+
+<div class="q"><span class="n">問2</span>　\(\boldsymbol a=(2,-1,2)\) とする。\(\|\boldsymbol x\|=2\) のとき \((\boldsymbol a,\boldsymbol x)\) のとりうる範囲を求めよ。
+<details><summary>答え</summary><div>シュワルツより \(|(\boldsymbol a,\boldsymbol x)|\le3\cdot2=6\)。等号は \(\boldsymbol x=\pm\frac23\boldsymbol a\)。範囲は \(-6\le(\boldsymbol a,\boldsymbol x)\le6\)。</div></details></div>
+
+<div class="q"><span class="n">問3（証明）</span>　直交系は1次独立であること（命題6.3.3）と、直交行列が長さを保つこと（命題6.3.4）を白紙で示せ。
+<details><summary>答え</summary><div>それぞれの「証明の流れ」を参照。前者は「\(\boldsymbol v_k\) と内積をとる」、後者は「\((A\boldsymbol x,\boldsymbol y)=(\boldsymbol x,{}^tA\boldsymbol y)\)」が鍵。</div></details></div>
+
+<!-- ======================= 7.1 ======================= -->
+<h2 id="s71">7.1　行列式の定義と性質</h2>
+
+<h3 id="s711">置換と行列式の定義</h3>
+
+<div class="box def"><span class="tag">定義</span><span class="ttl">置換</span>
+\(\{1,2,\dots,n\}\) から自分自身への全単射 \(\sigma\) を \(n\) 次の置換といい
+\[
+\sigma=\begin{pmatrix}1&2&\cdots&n\\\sigma(1)&\sigma(2)&\cdots&\sigma(n)\end{pmatrix}
+\]
+と書く（上下の対応が大事で、列の順番は入れ替えてもよい）。\(n\) 次の置換全体を \(S_n\) と書き、全部で \(n!\) 個ある。
+<ul style="margin:4px 0">
+<li>恒等置換 \(\iota\)：何も動かさない。合成 \(\tau\sigma=\tau\circ\sigma\)（右の \(\sigma\) が先）。逆置換 \(\sigma^{-1}\)：\(\sigma\sigma^{-1}=\iota\)。</li>
+<li><b>互換</b> \((i,j)\)：\(i\) と \(j\) だけを入れ替える置換。</li>
+</ul></div>
+
+<p><b>例7.1.1</b>　\(\begin{pmatrix}1&2&3&4\\2&1&4&3\end{pmatrix}=(3,4)(1,2)\)。表し方は1通りではない（例：\((2,3)(1,2)(1,4)(1,3)\) のようにも書ける）。</p>
+
+<div class="box thm" id="p711"><span class="tag">命題 7.1.1</span>　任意の置換は互換の積で表せる。表し方は一意ではないが、使う<b>互換の個数の偶奇は一定</b>。
+<details class="pf"><summary>証明の流れ</summary><div>
+<b>積で表せる</b>：\(n\) についての帰納法。\(\sigma(n)=n\) なら \(n-1\) 個の置換とみなせる。\(\sigma(n)\neq n\) なら互換 \(\tau=(\sigma(n),n)\) をかけた \(\tau\sigma\) は \(n\) を動かさないので帰納法の仮定が使え、\(\sigma=\tau^{-1}(\tau\sigma)\)。<br>
+<b>偶奇が一定</b>：<b>差積</b> \(f(x_1,\dots,x_n)=\prod_{i&lt;j}(x_i-x_j)\) を使う。変数を互換で入れ替えると \(f\) はちょうど \(-1\) 倍になる（問7.1.1）。\(\sigma\) が \(s\) 個の互換の積でも \(t\) 個の互換の積でも、\(f_\sigma=(-1)^sf=(-1)^tf\) なので \((-1)^s=(-1)^t\)。\(\blacksquare\)
+</div></details></div>
+
+<div class="box def"><span class="tag">定義</span><span class="ttl">符号</span>　偶数個の互換の積で書ける置換を偶置換、奇数個なら奇置換とし
+\[
+\operatorname{sgn}\sigma=\begin{cases}+1&(\sigma\text{ が偶置換})\\-1&(\sigma\text{ が奇置換})\end{cases}
+\]
+性質7.1.2：\(\operatorname{sgn}(\tau\sigma)=\operatorname{sgn}\tau\cdot\operatorname{sgn}\sigma\)　　性質7.1.3：\(\operatorname{sgn}(\sigma^{-1})=\operatorname{sgn}\sigma\)<br>
+（実用：下の段の数列で、大小が逆転しているペアの数＝転倒数の偶奇でも判定できる）
+</div>
+
+<div class="box def" id="d714"><span class="tag">定義 7.1.4</span><span class="ttl">行列式</span>
+\[
+\boxed{\ \det A=\sum_{\sigma\in S_n}\operatorname{sgn}\sigma\cdot a_{1\sigma(1)}a_{2\sigma(2)}\cdots a_{n\sigma(n)}\ }
+\]
+\(|A|\) とも書く。
+</div>
+
+<div class="box idea"><b>読み方</b>　各項は「<b>各行から1つずつ、列が重ならないように</b>成分を選んで掛けたもの」。\(i\) 行目では \(\sigma(i)\) 列目を選ぶ。それに置換の符号をつけて、\(n!\) 通り全部足す。</div>
+
+<p><b>小さい場合</b>：\(n=2\) では \(S_2=\{\iota,(1,2)\}\) で \(\det A=a_{11}a_{22}-a_{12}a_{21}\)。\(n=3\) では6項でサラスの公式と一致する。</p>
+<div class="box warn"><b>注意</b>　4次以上には「サラスのような斜めの線」の公式はない（項は \(4!=24\) 個あり、斜め8本では足りない）。</div>
+
+<h3 id="s712">行列式の性質</h3>
+
+<div class="box thm" id="p715"><span class="tag">命題 7.1.5</span><span class="ttl">三角行列</span>　下三角行列・上三角行列の行列式は、対角成分の積 \(\lambda_1\lambda_2\cdots\lambda_n\)。
+<details class="try"><summary>自分で考える</summary><div>下三角なら \(j&gt;i\) で \(a_{ij}=0\)。1行目から順に「\(0\) でない成分を選べる列」を考える。</div></details>
+<details class="pf"><summary>証明の流れ（下三角）</summary><div>
+1行目で \(0\) でないのは \(a_{11}\) だけなので \(\sigma(1)=1\) 以外の項は \(0\)。次に2行目で使えるのは \(a_{21},a_{22}\) だが1列目は使用済みなので \(\sigma(2)=2\)。以下同様に、残る項は恒等置換（\(\operatorname{sgn}\iota=1\)）の1項だけで
+\[
+\det A=a_{11}a_{22}\cdots a_{nn}\qquad\blacksquare
+\]
+上三角は命題7.1.6（転置）から。
+</div></details></div>
+
+<div class="box thm" id="p716"><span class="tag">命題 7.1.6</span>　\(\det{}^tA=\det A\)
+<details class="pf"><summary>証明の流れ</summary><div>
+\(\det{}^tA=\sum_\tau\operatorname{sgn}\tau\cdot a_{\tau(1)1}\cdots a_{\tau(n)n}\)。\(\tau=\sigma^{-1}\) とおくと、積の並べ替えで \(a_{\tau(1)1}\cdots a_{\tau(n)n}=a_{1\sigma(1)}\cdots a_{n\sigma(n)}\)、かつ \(\operatorname{sgn}\tau=\operatorname{sgn}\sigma\)（性質7.1.3）。\(\tau\) が \(S_n\) 全体を動くと \(\sigma\) も全体を動くので、両者は同じ和。\(\blacksquare\)
+</div></details>
+<div class="rel">結果：行について成り立つ性質は、列についても成り立つ（逆も）。</div>
+</div>
+
+<div class="box thm" id="three"><span class="tag">3つの基本性質</span>　\(A=[\boldsymbol a_1,\dots,\boldsymbol a_n]\)（列ベクトル）とし、\(f(A)=\det A\) とみる。
+<ol style="margin:4px 0">
+<li><b>正規性</b>：\(f(I)=1\)</li>
+<li><b>多重線形性</b>：各列について線形
+\[
+f[\dots,\lambda\boldsymbol a_i+\mu\boldsymbol a_i',\dots]=\lambda f[\dots,\boldsymbol a_i,\dots]+\mu f[\dots,\boldsymbol a_i',\dots]
+\]</li>
+<li><b>交代性</b>：2つの列を入れ替えると \(-1\) 倍</li>
+</ol>
+帰結（問7.1.2）：<b>2つの列が等しい行列の行列式は \(0\)</b>（入れ替えても同じ行列なのに \(-1\) 倍になるので \(D=-D\)）。
+</div>
+
+<div class="box thm" id="t718"><span class="tag">定理 7.1.8</span>　正規性・交代性・多重線形性の3つをみたす関数 \(f\) は \(\det\) しかない。<br>
+<span class="rel">つまり、行列式は「この3性質で特徴づけられる、ただ1つの量」。</span></div>
+
+<div class="box thm" id="p719"><span class="tag">命題 7.1.9</span><span class="ttl">積の行列式</span>
+\[
+\boxed{\ \det(AB)=\det A\cdot\det B\ }
+\]
+<details class="pf"><summary>証明の流れ</summary><div>
+\(AB\) の第 \(j\) 列は \(b_{1j}\boldsymbol a_1+\cdots+b_{nj}\boldsymbol a_n\)。各列を多重線形性で分配すると
+\[
+\det(AB)=\sum_{i_1,\dots,i_n}b_{i_11}\cdots b_{i_nn}\,|\boldsymbol a_{i_1},\dots,\boldsymbol a_{i_n}|
+\]
+同じ \(\boldsymbol a\) が2回出る項は \(0\) なので、\(i_1,\dots,i_n\) がすべて異なる項（置換 \(\sigma\)）だけが残る。交代性より \(|\boldsymbol a_{\sigma(1)},\dots,\boldsymbol a_{\sigma(n)}|=\operatorname{sgn}\sigma\cdot\det A\) なので
+\[
+\det(AB)=\Bigl(\sum_\sigma\operatorname{sgn}\sigma\cdot b_{\sigma(1)1}\cdots b_{\sigma(n)n}\Bigr)\det A=\det B\cdot\det A\qquad\blacksquare
+\]
+</div></details>
+<div class="box warn" style="margin:8px 0">\(\det(A+B)=\det A+\det B\) は一般には成り立たない（例：\(A=B=I_2\) で左辺 \(4\)、右辺 \(2\)）。また \(\det(cA)=c^n\det A\)。</div>
+</div>
+
+<h3 id="q71">確認問題 7.1</h3>
+
+<div class="q"><span class="n">問1</span>　(1) \(\begin{pmatrix}1&2&3&4\\2&3&4&1\end{pmatrix}\)、(2) \(\begin{pmatrix}1&2&3&4\\2&4&1&3\end{pmatrix}\) は偶置換か奇置換か。
+<details><summary>答え</summary><div>
+(1) 下段 \(2,3,4,1\) の転倒数は3（\(1\) が後ろにある3ペア）なので奇置換。互換では \((1,4)(1,3)(1,2)\) の3個。<br>
+(2) 下段 \(2,4,1,3\) の転倒数は \((2,1),(4,1),(4,3)\) の3で奇置換。
+</div></details></div>
+
+<div class="q"><span class="n">問2</span>　定義7.1.4から、\(\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc\) を導け。
+<details><summary>答え</summary><div>\(S_2=\{\iota,(1,2)\}\)。\(\iota\) の項 \(+a_{11}a_{22}=ad\)、\((1,2)\) の項 \(-a_{12}a_{21}=-bc\)。</div></details></div>
+
+<div class="q"><span class="n">問3</span>　\(A\) を直交行列とするとき \(\det A\) の取りうる値を求めよ。
+<details><summary>答え</summary><div>\(1=\det I=\det({}^tAA)=\det{}^tA\det A=(\det A)^2\) より \(\det A=\pm1\)。</div></details></div>
+
+<div class="q"><span class="n">問4（証明）</span>　交代性から「2つの列が等しい行列の行列式は0」を示し、それと多重線形性から「ある列に別の列の \(c\) 倍を足しても行列式は変わらない」を示せ。
+<details><summary>答え</summary><div>
+前半：その2列を入れ替えても行列は同じだが値は \(-1\) 倍なので \(D=-D\)、\(D=0\)。<br>
+後半：\(|\dots,\boldsymbol a_i+c\boldsymbol a_j,\dots,\boldsymbol a_j,\dots|=|\dots,\boldsymbol a_i,\dots|+c\,|\dots,\boldsymbol a_j,\dots,\boldsymbol a_j,\dots|\)、第2項は同じ列が2本で \(0\)。
+</div></details></div>
+
+<!-- ======================= 7.2 ======================= -->
+<h2 id="s72">7.2　行列式の計算方法</h2>
+
+<h3 id="s721">計算方法1：基本変形</h3>
+<div class="box thm" id="p721"><span class="tag">命題 7.2.1</span>　列基本変形と行列式の値の関係：
+<table>
+<tr><th>操作</th><th>行列式</th></tr>
+<tr><td>(I) 2つの列を入れ替える</td><td>\(-1\) 倍（交代性）</td></tr>
+<tr><td>(II) 1つの列を \(\kappa\) 倍する（\(\kappa\neq0\)）</td><td>\(\kappa\) 倍（多重線形性）</td></tr>
+<tr><td>(III) ある列に別の列の \(\kappa\) 倍を足す</td><td>変わらない</td></tr>
+</table>
+行についても同じ（命題7.1.6）。
+</div>
+
+<p><b>使い方</b>：基本変形をくり返して三角行列にし、対角成分を掛ける（命題7.1.5）。例7.2.4：</p>
+\[
+\begin{vmatrix}1&2&0&0\\2&5&2&1\\1&1&1&1\\1&1&6&1\end{vmatrix}=-10
+\]
+
+<h3 id="s722">計算方法2：余因子展開</h3>
+<div class="box def"><span class="tag">定義</span><span class="ttl">余因子</span>　\(A\) から第 \(i\) 行と第 \(j\) 列を取り除いた \((n-1)\) 次行列を \(\hat A_{ij}\) とし
+\[
+\Delta_{ij}=(-1)^{i+j}\det\hat A_{ij}
+\]
+を \(A\) の \((i,j)\) 余因子という。符号は市松模様 \(\begin{pmatrix}+&-&+\\-&+&-\\+&-&+\end{pmatrix}\)。
+</div>
+
+<div class="box thm" id="t722"><span class="tag">定理 7.2.2</span><span class="ttl">余因子展開</span>
+\[
+\begin{aligned}
+\det A&=a_{i1}\Delta_{i1}+a_{i2}\Delta_{i2}+\cdots+a_{in}\Delta_{in}&&(\text{第 }i\text{ 行で展開})\\[8pt]
+\det A&=a_{1j}\Delta_{1j}+a_{2j}\Delta_{2j}+\cdots+a_{nj}\Delta_{nj}&&(\text{第 }j\text{ 列で展開})
+\end{aligned}
+\]
+<details class="try"><summary>自分で考える</summary><div>第 \(j\) 列を \(a_{1j}\boldsymbol e_1+\cdots+a_{nj}\boldsymbol e_n\) と分けて多重線形性を使う。残るのは「第 \(j\) 列が \(\boldsymbol e_k\) の行列式」。</div></details>
+<details class="pf"><summary>証明の流れ</summary><div>
+① 多重線形性：\(\det A=\sum_k a_{kj}\,|\boldsymbol a_1,\dots,\underbrace{\boldsymbol e_k}_{j},\dots,\boldsymbol a_n|\)<br>
+② \(\boldsymbol e_k\) を<b>隣の列との交換</b>で第1列まで運ぶ（\(j-1\) 回）。次に第 \(k\) 行を<b>隣の行との交換</b>で第1行まで運ぶ（\(k-1\) 回）。符号は \((-1)^{j-1}(-1)^{k-1}=(-1)^{k+j}\)。<br>
+③ 第1列が \((1,0,\dots,0)\) になった行列の行列式は、定義より「第1行で第1列を選ぶ項」だけが残り、右下の \(\det\hat A_{kj}\) に等しい。<br>
+よって \(|\dots,\boldsymbol e_k,\dots|=(-1)^{k+j}\det\hat A_{kj}=\Delta_{kj}\)。\(\blacksquare\)<br>
+（隣どうしで交換するのは、残りの行と列の並び順を崩さないため）
+</div></details>
+</div>
+
+<h3>計算方法3：基本変形＋余因子展開</h3>
+<div class="box idea"><b>実戦の型</b>　①基本変形で、ある行（列）に \(0\) をたくさん作る　②その行（列）で余因子展開する。0の項は消えるので計算が激減する。</div>
+\[
+\begin{vmatrix}1&2&0&0\\2&5&2&1\\1&1&1&1\\1&1&6&1\end{vmatrix}
+\overset{C_2-2C_1}{=}
+\begin{vmatrix}1&0&0&0\\2&1&2&1\\1&-1&1&1\\1&-1&6&1\end{vmatrix}
+=\begin{vmatrix}1&2&1\\-1&1&1\\-1&6&1\end{vmatrix}=-10
+\]
+
+<h3 id="s724">余因子行列と逆行列</h3>
+
+<div class="box thm" id="t723"><span class="tag">定理 7.2.3</span>
+\[
+a_{1j}\Delta_{1k}+a_{2j}\Delta_{2k}+\cdots+a_{nj}\Delta_{nk}=\begin{cases}\det A&(j=k)\\0&(j\neq k)\end{cases}
+\]
+（行についても同様）
+<details class="try"><summary>自分で考える：j≠k のとき、どの行列を考える？</summary><div>この和は「第 \(k\) 列で展開する式」の係数を第 \(j\) 列の成分に差し替えたもの。第 \(k\) 列を第 \(j\) 列で置き換えた行列を考える。</div></details>
+<details class="pf"><summary>証明の流れ</summary><div>
+\(j=k\) は余因子展開そのもの。\(j\neq k\) のとき、\(A\) の第 \(k\) 列を第 \(j\) 列で置き換えた \(A'\) は同じ列を2本もつので \(\det A'=0\)。\(A'\) を第 \(k\) 列で展開すると、成分は \(a'_{ik}=a_{ij}\)、余因子は第 \(k\) 列を除いて作るので \(\Delta'_{ik}=\Delta_{ik}\)。よって
+\[
+0=\det A'=\sum_i a_{ij}\Delta_{ik}\qquad\blacksquare
+\]
+</div></details></div>
+
+<div class="box def" id="d724"><span class="tag">定義 7.2.4</span><span class="ttl">余因子行列</span>
+\[
+\operatorname{adj}A=\begin{pmatrix}\Delta_{11}&\Delta_{21}&\cdots&\Delta_{n1}\\\Delta_{12}&\Delta_{22}&\cdots&\Delta_{n2}\\\vdots&&\ddots&\vdots\\\Delta_{1n}&\Delta_{2n}&\cdots&\Delta_{nn}\end{pmatrix}
+\]
+<b>注意</b>：\((i,j)\) 成分は \(\Delta_{ji}\)（添字が逆＝余因子を並べて<b>転置</b>したもの）。
+</div>
+
+<div class="box thm" id="p725"><span class="tag">命題 7.2.5</span>
+\[
+(\operatorname{adj}A)A=A(\operatorname{adj}A)=|A|\,I
+\]
+<details class="pf"><summary>証明の流れ</summary><div>
+\((\operatorname{adj}A)A\) の \((k,j)\) 成分は \(\sum_i\Delta_{ik}a_{ij}\)。定理7.2.3より \(j=k\) で \(|A|\)、\(j\neq k\) で \(0\)。\(\blacksquare\)
+</div></details></div>
+
+<div class="box thm" id="t726"><span class="tag">定理 7.2.6</span><span class="ttl">逆行列の公式</span>　\(|A|\neq0\) のとき
+\[
+\boxed{\ A^{-1}=\frac1{|A|}\operatorname{adj}A\ }
+\]
+（命題7.2.5の両辺を \(|A|\) で割る）
+</div>
+
+<div class="box thm" id="p727"><span class="tag">命題 7.2.7</span><span class="ttl">クラメルの公式</span>　\(A\) が正則のとき、\(A\boldsymbol x=\boldsymbol b\) のただ1つの解は
+\[
+x_j=\frac{\det A_j}{\det A}\qquad(A_j：A\ \text{の第}\ j\ \text{列を}\ \boldsymbol b\ \text{に置き換えた行列})
+\]
+<details class="pf"><summary>証明の流れ</summary><div>
+\(\boldsymbol x=A^{-1}\boldsymbol b=\frac1{|A|}(\operatorname{adj}A)\boldsymbol b\) の第 \(j\) 成分は \(\frac1{|A|}(b_1\Delta_{1j}+\cdots+b_n\Delta_{nj})\)。括弧内は \(A_j\) を第 \(j\) 列で余因子展開したもの。\(\blacksquare\)
+</div></details></div>
+
+<div class="box thm" id="t728"><span class="tag">定理 7.2.8</span><span class="ttl">正則性の判定</span>
+\[
+\boxed{\ A\ \text{が正則}\iff\det A\neq0\ }
+\]
+<details class="pf"><summary>証明の流れ</summary><div>
+⇒：\((\det A)(\det A^{-1})=\det(AA^{-1})=\det I=1\) より \(\det A\neq0\)。<br>
+⇐：\(X=\frac1{\det A}\operatorname{adj}A\) とおくと命題7.2.5より \(AX=XA=I\)。\(\blacksquare\)
+</div></details>
+<div class="rel">系7.2.9：\(\det A^{-1}=\dfrac1{\det A}\)</div>
+</div>
+
+<div class="box thm" id="t7210"><span class="tag">定理 7.2.10</span>　\(n\) 次正方行列 \(A,X\) が \(AX=I\) か \(XA=I\) のどちらか一方をみたせば、\(AX=XA=I\)（\(X=A^{-1}\)）。
+<details class="pf"><summary>証明の流れ</summary><div>
+\(AX=I\) とすると \((\det A)(\det X)=1\) より \(\det A\neq0\)、定理7.2.8 より \(A^{-1}\) が存在。\(AX=I\) に左から \(A^{-1}\) をかけて \(X=A^{-1}\)。\(\blacksquare\)<br>
+（先に \(A^{-1}\) の存在を示すのが大事。順番を逆にすると循環論法になる）
+</div></details></div>
+
+<div class="box thm" id="t7211"><span class="tag">定理 7.2.11</span><span class="ttl">正則の6つの言い換え（6章と7章の合流点）</span>　\(n\) 次行列 \(A=[\boldsymbol a_1,\dots,\boldsymbol a_n]\) について、次の6つは同値。
+<table>
+<tr><td>(i) \(A\) は正則</td><td>(ii) \(\operatorname{rank}A=n\)</td></tr>
+<tr><td>(iii) \(\operatorname{Im}A=\mathbb R^n\)（全射）</td><td>(iv) \(\operatorname{Ker}A=\{\boldsymbol 0\}\)（単射）</td></tr>
+<tr><td>(v) \(\det A\neq0\)</td><td>(vi) \(\boldsymbol a_1,\dots,\boldsymbol a_n\) は1次独立</td></tr>
+</table>
+<div class="rel">証明は引用の組み合わせ：(i)⇔(ii) <a href="#p6215">命題6.2.15</a>、(ii)⇔(iii) <a href="#p6211">命題6.2.11</a>、(ii)⇔(iv) <a href="#p6212">命題6.2.12</a>、(i)⇔(v) <a href="#t728">定理7.2.8</a>、(ii)⇔(vi) 問6.2.8。</div>
+</div>
+
+<h3 id="q72">確認問題 7.2</h3>
+
+<div class="q"><span class="n">問1</span>　\(\begin{vmatrix}1&2&3&4\\1&1&1&1\\1&0&1&-1\\0&1&1&1\end{vmatrix}\) を求めよ。
+<details><summary>答え</summary><div>
+\(3\)。たとえば第2行 \((1,1,1,1)\) を使って第1列の他の成分を消し（\(R_1-R_2,\ R_3-R_2\)）、第1列で展開すると
+\[
+-\begin{vmatrix}1&2&3\\-1&0&-2\\1&1&1\end{vmatrix}=-(-3)=3
+\]
+</div></details></div>
+
+<div class="q"><span class="n">問2</span>　\(\begin{vmatrix}a&b&c\\c&a&b\\b&c&a\end{vmatrix}\) を因数分解した形で求めよ。
+<details><summary>答え</summary><div>
+行の和はすべて \(a+b+c\)。第2・3列を第1列に足してくくり出すと
+\[
+(a+b+c)(a^2+b^2+c^2-ab-bc-ca)
+\]
+</div></details></div>
+
+<div class="q"><span class="n">問3</span>　\(A=\begin{pmatrix}1&2&0\\0&1&1\\1&0&2\end{pmatrix}\) について \(\det A\)、\(\operatorname{adj}A\)、\(A^{-1}\) を求めよ。
+<details><summary>答え</summary><div>
+\(\det A=4\)。余因子を求めて転置すると
+\[
+\operatorname{adj}A=\begin{pmatrix}2&-4&2\\1&2&-1\\-1&2&1\end{pmatrix},\qquad A^{-1}=\frac14\begin{pmatrix}2&-4&2\\1&2&-1\\-1&2&1\end{pmatrix}
+\]
+検算：\(A\) の第1行と \(\operatorname{adj}A\) の第1列の内積 \(1\cdot2+2\cdot1+0\cdot(-1)=4=\det A\)。
+</div></details></div>
+
+<div class="q"><span class="n">問4</span>　\(\begin{cases}2x+y+z=3\\x-y=0\\x+2y+2z=5\end{cases}\) をクラメルの公式で解け。
+<details><summary>答え</summary><div>
+係数行列の行列式 \(-3\)。\(\det A_1=-1,\ \det A_2=-1,\ \det A_3=-6\) より
+\[
+x=\frac13,\quad y=\frac13,\quad z=2
+\]
+（代入して検算）
+</div></details></div>
+
+<div class="q"><span class="n">問5（証明）</span>　平面上の3点 \((x_i,y_i)\ (i=1,2,3)\) が同一直線上にある \(\iff\begin{vmatrix}x_1&y_1&1\\x_2&y_2&1\\x_3&y_3&1\end{vmatrix}=0\) を示せ（演習7.2.9）。
+<details><summary>答え</summary><div>
+行列を \(M\) とする。3点が直線 \(px+qy+r=0\ ((p,q)\neq(0,0))\) 上にある \(\iff M\,{}^t(p,q,r)=\boldsymbol 0\) が \((p,q)\neq(0,0)\) の解をもつ。\(p=q=0\) なら \(r=0\) となるので、これは「\(\boldsymbol 0\) でない解をもつ」と同じ。それは \(\operatorname{Ker}M\neq\{\boldsymbol 0\}\iff\det M=0\)（定理7.2.11）。
+</div></details></div>
+
+<div class="q"><span class="n">問6（証明）</span>　定理7.2.3（\(j\neq k\) のとき和が0）→ 命題7.2.5 → 定理7.2.6 → クラメルの公式 を、白紙で通して書け。
+<details><summary>答え</summary><div>各定理の「証明の流れ」を順に参照。鍵は「第 \(k\) 列を第 \(j\) 列で置き換えた行列」と「\(\operatorname{adj}A\) の添字は転置」の2点。</div></details></div>
+
+<!-- ======================= map ======================= -->
+<h2 id="map">6章と7章のつながり（まとめ）</h2>
+
+<table>
+<tr><th>見たいこと</th><th>6章の道具</th><th>7章の道具</th></tr>
+<tr><td>連立方程式の解はあるか・1つか</td><td>rank、解空間の次元 \(n-\operatorname{rank}A\)</td><td>\(\det A\neq0\) なら解は1つ（クラメル）</td></tr>
+<tr><td>ベクトルが1次独立か</td><td>列基本変形で rank を数える</td><td>（\(n\) 本なら）\(\det\neq0\)</td></tr>
+<tr><td>写像が全射・単射か</td><td>\(\operatorname{rank}A=m\)／\(=n\)</td><td>正方行列なら \(\det\neq0\)</td></tr>
+<tr><td>逆行列</td><td>表現行列 \(A^{-1}\) が \(f^{-1}\)</td><td>\(A^{-1}=\frac1{|A|}\operatorname{adj}A\)</td></tr>
+<tr><td>長さ・角度を保つ</td><td>直交行列 \({}^tTT=I\)</td><td>\(\det T=\pm1\)</td></tr>
+</table>
+
+<div class="box idea"><b>8章への橋</b>　固有値は「\(\lambda I-A\) がつぶす方向（核）があるか」。6章の言葉では \(\operatorname{Ker}(\lambda I-A)\neq\{\boldsymbol 0\}\)、7章の言葉では \(\det(\lambda I-A)=0\)。同じことを2つの章の道具で言い換えたのが固有方程式です。固有空間の次元は次元公式で \(n-\operatorname{rank}(\lambda I-A)\)。</div>
+
+</main>
+<script>
+document.getElementById('hideAll').addEventListener('click',function(){document.querySelectorAll('details').forEach(function(d){d.open=false;});});
+document.getElementById('showAll').addEventListener('click',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});
+</script>
+</body>
+</html>
